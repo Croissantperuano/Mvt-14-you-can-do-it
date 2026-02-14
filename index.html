@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Una flor para otra folr</title>
+
+<style>
+body {
+  margin: 0;
+  background: #0b0b0f;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Courier New", monospace;
+  color: white;
+}
+
+/* 🌌 Fondo suave */
+.estrellas-fondo {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(white 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.05;
+  animation: mover 80s linear infinite;
+}
+
+@keyframes mover {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}
+
+/* ✨ Destello */
+.flash {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.flash.activo {
+  animation: destello 0.8s ease-out;
+}
+
+@keyframes destello {
+  0% { opacity: 0; }
+  40% { opacity: 0.8; }
+  100% { opacity: 0; }
+}
+
+/* 🐑 INTRO */
+.intro {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transition: 1s;
+  cursor: pointer;
+}
+
+.oveja {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 16px;
+  line-height: 1.1;
+  color: #b983ff;
+  text-shadow: 0 0 20px rgba(185,131,255,0.8);
+  animation: respirar 3s ease-in-out infinite;
+}
+
+@keyframes respirar {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.03); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.click-text {
+  position: absolute;
+  bottom: 40px;
+  width: 100%;
+  text-align: center;
+  font-size: 18px;
+  color: #ffffffaa;
+  animation: parpadeo 2s infinite;
+}
+
+@keyframes parpadeo {
+  0%,100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.flor-intro {
+  position: absolute;
+  font-size: 12px;
+  line-height: 1.1;
+  color: #f6c177;
+  text-shadow: 0 0 12px rgba(246,193,119,0.6);
+}
+
+.f1 { top: 8%; left: 10%; }
+.f2 { top: 8%; right: 10%; }
+.f3 { bottom: 8%; left: 10%; }
+.f4 { bottom: 8%; right: 10%; }
+
+/* 🌹 TEXTO */
+.mensaje {
+  opacity: 0;
+  position: relative;
+  max-width: 800px;
+  margin: 80px auto;
+  font-size: 20px;
+  font-family: "Georgia", serif;
+  color: #ff4d6d;
+  line-height: 1.6;
+  text-align: center;
+  text-shadow: 0 0 12px rgba(255,77,109,0.6);
+  white-space: pre-line;
+  transition: 1s;
+}
+
+.mensaje span {
+  opacity: 0;
+  animation: escribir 0.02s forwards;
+}
+
+@keyframes escribir {
+  to { opacity: 1; }
+}
+
+/* 💜 Corazón */
+@keyframes latir {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* 🌸✨ Caída */
+.caida {
+  position: absolute;
+  top: -20px;
+  font-size: 18px;
+  animation: caer linear forwards;
+}
+
+@keyframes caer {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+<audio id="musica" src="mmp.mp3" loop></audio>
+<div class="estrellas-fondo"></div>
+<div class="flash" id="flash"></div>
+
+<div class="intro" id="intro">
+
+<!-- TU OVEJA ORIGINAL (intacta) -->
+<pre class="oveja">
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⣤⣴⠟⠛⢶⣤⣤⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⣰⡏⠀⠀⠁⠀⠀⠈⠁⠀⢹⣇⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⡾⠋⠉⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⢳⡄⠀⠀⠀⠀⠀⠀
+⢀⡾⠛⠛⠀⢶⣤⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣾⣧⡶⠞⠛⠛⢳⡄
+⠈⣷⡀⠀⠀⠀⠈⣟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⡇⠀⠀⠀⠀⣼⠃
+⠀⠈⠻⣦⣤⣤⣤⡿⢷⡦⠀⠀⠀⠀⠀⠀⠀⠀⢰⡶⢿⣤⣤⣤⣴⠾⠃⠀
+⠀⢠⡾⠋⠁⢸⠏⠀⠈⢷⣤⣤⣦⠀⠀⣰⣤⣠⡼⠃⠀⠘⣧⠈⠉⢻⡆⠀
+⠀⢈⣷⡄⠀⣿⠀⠀⠀⣴⡄⠀⠙⠛⠛⠋⠀⢠⣦⡄⠀⠀⣿⠀⢠⣾⡃⠀
+⠀⣾⠁⠀⠀⣿⠀⠀⠀⠉⠁⠀⠀⠀⠀⠀⠀⠀⠉⠀⠀⠀⣼⠀⠀⠈⣿⠀
+⠀⢘⣿⠆⠀⢻⡄⠀⠀⠀⢀⠀⠈⣳⣾⠃⠀⡀⠀⠀⠀⢀⣿⠀⠰⢾⡋⠀
+⠀⠘⣧⣀⡀⠈⣷⡀⠀⠀⠈⠛⠛⠋⠉⠛⠛⠉⠀⠀⢀⣼⠃⢀⣀⣸⠇⠀
+⠀⠀⠈⣿⠃⠀⠈⠻⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠾⠁⠀⠈⣿⠁⠀⠀
+⠀⠀⠀⠘⠷⢶⡖⠀⠈⠛⠶⣤⣤⣤⣤⣤⣤⠶⠛⠁⠀⢰⡦⠾⠋⠀⠀⠀
+⠀⠀⠀⠀⠀⠘⢷⣤⣴⡆⠀⠀⡀⠀⠀⢀⠀⠀⢠⣦⣤⡾⠃⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⠶⠾⢻⣤⣤⡾⠷⠶⠞⠁⠀⠀⠀⠀⠀⠀⠀⠀
+</pre>
+
+<pre class="flor-intro f1">
+⊹⠀⠀⠀⠀⠀⢠⢄⡠⡄
+⠀⠀⠀⠀⠀⢰⠃⠀⠀⠈⡆⠀ ⁺
+⠀⡤⠔⠒⠢⢼⡀⢀⡀⢀⡧⠔⠒⠢⢤
+  ⡂ ⠀⠀⠀⠀⠑⣘⣁⠊⣀⠀⠀⠀⠘⡄
+⠀⠑⠤⣀⣀⡠⠭⡧⡼⠩⠅⣀⣀⠤⠊
+⠀⠀  ⡔⠁⢀⠞⢀⡇⠓⢀⠈⠳⡀
+⁺ ⠀ ⢰⡁⠀⠀ ⡸⢣⠀⠀ ⠀⠀⡇
+⠀⠀⠀⠉⠧⠔⠊⠀⠀⠙⠲⠴⠉⠁ ⊹
+</pre>
+
+<pre class="flor-intro f2">
+⊹⠀⠀⠀⠀⠀⢠⢄⡠⡄
+⠀⠀⠀⠀⠀⢰⠃⠀⠀⠈⡆⠀ ⁺
+⠀⡤⠔⠒⠢⢼⡀⢀⡀⢀⡧⠔⠒⠢⢤
+  ⡂ ⠀⠀⠀⠀⠑⣘⣁⠊⣀⠀⠀⠀⠘⡄
+⠀⠑⠤⣀⣀⡠⠭⡧⡼⠩⠅⣀⣀⠤⠊
+⠀⠀  ⡔⠁⢀⠞⢀⡇⠓⢀⠈⠳⡀
+⁺ ⠀ ⢰⡁⠀⠀ ⡸⢣⠀⠀ ⠀⠀⡇
+⠀⠀⠀⠉⠧⠔⠊⠀⠀⠙⠲⠴⠉⠁ ⊹
+</pre> 
+
+<pre class="flor-intro f3">
+⊹⠀⠀⠀⠀⠀⢠⢄⡠⡄
+⠀⠀⠀⠀⠀⢰⠃⠀⠀⠈⡆⠀ ⁺
+⠀⡤⠔⠒⠢⢼⡀⢀⡀⢀⡧⠔⠒⠢⢤
+  ⡂ ⠀⠀⠀⠀⠑⣘⣁⠊⣀⠀⠀⠀⠘⡄
+⠀⠑⠤⣀⣀⡠⠭⡧⡼⠩⠅⣀⣀⠤⠊
+⠀⠀  ⡔⠁⢀⠞⢀⡇⠓⢀⠈⠳⡀
+⁺ ⠀ ⢰⡁⠀⠀ ⡸⢣⠀⠀ ⠀⠀⡇
+⠀⠀⠀⠉⠧⠔⠊⠀⠀⠙⠲⠴⠉⠁ ⊹
+</pre> 
+
+<pre class="flor-intro f4">
+⊹⠀⠀⠀⠀⠀⢠⢄⡠⡄
+⠀⠀⠀⠀⠀⢰⠃⠀⠀⠈⡆⠀ ⁺
+⠀⡤⠔⠒⠢⢼⡀⢀⡀⢀⡧⠔⠒⠢⢤
+  ⡂ ⠀⠀⠀⠀⠑⣘⣁⠊⣀⠀⠀⠀⠘⡄
+⠀⠑⠤⣀⣀⡠⠭⡧⡼⠩⠅⣀⣀⠤⠊
+⠀⠀  ⡔⠁⢀⠞⢀⡇⠓⢀⠈⠳⡀
+⁺ ⠀ ⢰⡁⠀⠀ ⡸⢣⠀⠀ ⠀⠀⡇
+⠀⠀⠀⠉⠧⠔⠊⠀⠀⠙⠲⠴⠉⠁ ⊹
+</pre> 
+
+<div class="click-text">Haz click 🐑</div>
+
+</div>
+
+<div class="mensaje" id="mensaje"></div>
+
+<script>
+
+const texto = `Una flor para otra folr 
+
+
+Feliz San Valentin, aunque sepa somos amigos, el aprecio y cariño por ti aún se mantiene, pues fuiste mi pareja y aún mi amiga, y espero aún más conforme el tiempo fortalezca y Dios lo permita. Tan solo decirte que te deseo aún lo mejor, que te quiero mucho, y que sigas adelante, recordando todos los esfuerzos que han rendido frutos y los seguirán haciendo. Estoy orgulloso de ti y seguiré apoyándote, orando aún porque Dios te proteja y guíe cada día, como sé lo hará. Y bueno, espero te de una sonrisa o ánimos, y no me queda más que decirte, que des lo mejor en este examen, que tu esfuerzo sea tan grande como tu fe, y sé que lo conseguirás. Ánimo, quiero verte también en la universidad, y más aún cumpliendo tus sueños. 
+- Te aprecia, Paolo`;
+
+const intro = document.getElementById("intro");
+const mensaje = document.getElementById("mensaje");
+const flash = document.getElementById("flash");
+
+intro.addEventListener("click", () => {
+  document.getElementById("musica").play();
+  /* sonido */
+  const sonido = new Audio("https://assets.mixkit.co/sfx/preview/mixkit-magical-coin-win-1936.mp3");
+  sonido.volume = 0.4;
+  sonido.play();
+
+  /* destello */
+  flash.classList.add("activo");
+  setTimeout(()=>flash.classList.remove("activo"),800);
+
+  intro.style.opacity = "0";
+  setTimeout(() => intro.style.display = "none", 1000);
+
+  mensaje.style.opacity = "1";
+
+  texto.split("").forEach((letra, i) => {
+    const span = document.createElement("span");
+    span.textContent = letra;
+    span.style.animationDelay = `${i * 0.015}s`;
+    mensaje.appendChild(span);
+
+if(i === texto.length - 1){
+  setTimeout(()=>{
+    const final = document.createElement("div");
+    final.innerHTML = "You can do it! ✨ 🐑 ✨";
+    final.style.marginTop = "20px";
+    final.style.fontSize = "28px";
+    final.style.animation = "latir 1.5s infinite";
+    mensaje.appendChild(final);
+  }, i * 15);
+}
+  });
+});
+
+/* 🌸✨ Caída */
+function crearElemento() {
+  const elemento = document.createElement("div");
+  elemento.classList.add("caida");
+
+  const opciones = ["🌸","✨"];
+  elemento.innerHTML = opciones[Math.floor(Math.random()*opciones.length)];
+
+  elemento.style.left = Math.random() * 100 + "vw";
+  elemento.style.animationDuration = (6 + Math.random()*4) + "s";
+
+  document.body.appendChild(elemento);
+
+  setTimeout(() => elemento.remove(), 10000);
+}
+
+setInterval(crearElemento, 600);
+
+</script>
+
+</body>
+</html>
